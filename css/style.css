@@ -1,0 +1,123 @@
+/* --- Global Styles & Variables --- */
+:root {
+    --primary-color: #1a1a1a;
+    --secondary-color: #ffffff;
+    --accent-color: #007bff;
+    --text-color: #333;
+    --border-color: #eaeaea;
+    --background-color: #f9f9f9;
+    --font-family: 'Inter', sans-serif;
+    --border-radius: 8px;
+    --box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+
+    /* NEW: Premium Colors */
+    --premium-dark: #121212;
+    --premium-card: #1f1f1f;
+    --premium-accent: #D4AF37; /* Gold Accent */
+    --premium-text-light: #e0e0e0;
+    --premium-text-dark: #888;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: var(--font-family);
+    color: var(--text-color);
+    background-color: var(--secondary-color);
+    line-height: 1.6;
+}
+
+.product-page { max-width: 1200px; margin: 40px auto; padding: 0 20px; }
+
+/* --- Hero Section --- */
+.hero-section { display: flex; gap: 40px; margin-bottom: 60px; }
+.product-gallery { flex: 1; }
+.main-image { width: 100%; border-radius: var(--border-radius); margin-bottom: 10px; border: 1px solid var(--border-color); }
+.thumbnail-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.thumbnail { width: 100%; border-radius: 4px; cursor: pointer; border: 2px solid transparent; transition: border-color 0.3s; }
+.thumbnail.active, .thumbnail:hover { border-color: var(--accent-color); }
+.product-details { flex: 1; padding-top: 20px; }
+.product-title { font-size: 2.5rem; font-weight: 700; margin-bottom: 5px; }
+.product-tagline { font-size: 1.1rem; color: #777; margin-bottom: 20px; }
+.live-story-module { background-color: var(--background-color); border-radius: var(--border-radius); padding: 15px; margin-bottom: 20px; border: 1px solid var(--border-color); }
+.live-story-module span { display: block; margin-bottom: 8px; }
+.live-story-module span:last-child { margin-bottom: 0; }
+.star-rating a { color: var(--accent-color); text-decoration: none; font-weight: 600; }
+.live-viewers { font-weight: 600; color: #d9534f; }
+.price-section { display: flex; align-items: center; gap: 15px; margin-bottom: 20px; }
+.current-price { font-size: 2rem; font-weight: 700; color: var(--primary-color); }
+.original-price { font-size: 1.2rem; text-decoration: line-through; color: #999; }
+.discount-badge { background-color: #28a745; color: white; padding: 5px 10px; border-radius: 4px; font-weight: 600; }
+.options-section { margin-bottom: 30px; }
+.option-group label { font-weight: 600; display: block; margin-bottom: 10px; }
+.size-selector { display: flex; gap: 10px; }
+.size-btn { padding: 10px 20px; border: 1px solid var(--border-color); background-color: white; cursor: pointer; border-radius: 4px; font-weight: 600; transition: all 0.2s; }
+.size-btn:hover { background-color: var(--background-color); border-color: #999; }
+.size-btn.sold-out { background-color: #f2f2f2; color: #999; text-decoration: line-through; cursor: pointer; }
+.cta-button { width: 100%; padding: 15px; background: var(--primary-color); color: white; border: none; border-radius: var(--border-radius); font-size: 1.1rem; font-weight: 700; cursor: pointer; transition: background-color 0.3s, transform 0.2s; }
+.cta-button:hover { background: #333; transform: translateY(-2px); }
+
+/* --- Details Section (Accordion) --- */
+.details-section { margin-bottom: 60px; border-top: 1px solid var(--border-color); padding-top: 40px; }
+.accordion-item { border-bottom: 1px solid var(--border-color); padding: 15px 0; }
+.accordion-item summary { font-weight: 600; font-size: 1.2rem; cursor: pointer; list-style: none; }
+.accordion-item summary::-webkit-details-marker { display: none; }
+.accordion-item summary::after { content: '+'; float: right; font-size: 1.5rem; transition: transform 0.3s; }
+.accordion-item[open] summary::after { transform: rotate(45deg); }
+.accordion-content { padding-top: 15px; padding-left: 10px; }
+
+/* ============================================= */
+/* ====== REDESIGNED STYLE GALLERY SECTION ===== */
+/* ============================================= */
+.style-gallery-section { background-color: var(--premium-dark); padding: 80px 20px; text-align: center; }
+.style-gallery-section .section-title { color: white; font-size: 2.8rem; }
+.style-gallery-section .section-subtitle { color: var(--premium-text-dark); font-size: 1.2rem; margin-bottom: 50px; }
+
+/* --- Premium Rating Summary --- */
+.rating-summary-container { display: flex; max-width: 800px; margin: 0 auto 50px auto; background-color: var(--premium-card); padding: 30px; border-radius: 12px; border: 1px solid #333; }
+.average-rating-block { flex: 1; border-right: 1px solid #333; padding-right: 30px; }
+.average-rating-block .score { font-size: 4rem; font-weight: 700; color: white; }
+.average-rating-block .star-display { color: var(--premium-accent); font-size: 1.5rem; margin-top: -10px; }
+.average-rating-block .total-reviews { color: var(--premium-text-dark); margin-top: 10px; }
+.rating-distribution-block { flex: 2; padding-left: 30px; display: flex; flex-direction: column; justify-content: center; }
+.rating-bar-row { display: flex; align-items: center; gap: 15px; margin-bottom: 8px; }
+.rating-bar-row span { color: var(--premium-text-light); flex-basis: 60px; text-align: left; font-size: 0.9rem; }
+.bar-container { flex-grow: 1; background-color: #333; height: 8px; border-radius: 4px; overflow: hidden; }
+.bar { height: 100%; background-color: var(--premium-accent); border-radius: 4px; }
+
+/* --- Redesigned Filter Tags --- */
+.review-tags { margin-bottom: 50px; }
+.review-tags .tag { background: #333; color: var(--premium-text-light); border: 1px solid #444; padding: 10px 25px; border-radius: 20px; cursor: pointer; transition: all 0.3s ease; }
+.review-tags .tag:hover { background-color: var(--premium-accent); color: var(--premium-dark); border-color: var(--premium-accent); }
+.review-tags .tag.active { background-color: var(--premium-accent); color: var(--premium-dark); font-weight: 700; border-color: var(--premium-accent); }
+
+/* --- Redesigned Review Cards with Glow Effect --- */
+.review-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 30px; max-width: 1200px; margin: 0 auto; }
+.review-card { background: var(--premium-card); border: 1px solid #333; border-radius: 12px; padding: 25px; text-align: left; color: var(--premium-text-light); cursor: pointer; position: relative; overflow: hidden; transition: transform 0.4s ease, opacity 0.4s ease; }
+.review-card h4 { color: white; margin-bottom: 10px; }
+.review-card .review-text { color: var(--premium-text-light); margin-bottom: 15px; }
+.review-card .review-author b { color: white; }
+.review-card .review-image { width: 100%; border-radius: 6px; margin-bottom: 15px; }
+.review-card::before { content: ''; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 0; height: 0; background: radial-gradient(circle, rgba(212, 175, 55, 0.2), transparent 70%); border-radius: 50%; transition: width 0.4s ease, height 0.4s ease; z-index: 0; }
+.review-card:hover::before { width: 300px; height: 300px; }
+.review-card > * { position: relative; z-index: 1; }
+.review-card:hover { transform: translateY(-10px); }
+.review-card.hide { transform: scale(0.8); opacity: 0; pointer-events: none; }
+.spotlight { border: 2px solid var(--premium-accent); }
+
+/* ============================================= */
+/* ======== REDESIGNED REVIEW MODAL ============ */
+/* ============================================= */
+.review-modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.7); backdrop-filter: blur(10px); z-index: 5000; display: flex; justify-content: center; align-items: center; opacity: 0; visibility: hidden; }
+.review-modal-card { display: flex; background: #1f1f1f; width: 90%; max-width: 900px; height: 80%; max-height: 600px; border-radius: 16px; box-shadow: 0 20px 50px rgba(0,0,0,0.3); position: relative; overflow: hidden; }
+.close-modal-btn { position: absolute; top: 15px; right: 20px; background: rgba(0,0,0,0.3); color: white; border: none; width: 40px; height: 40px; border-radius: 50%; font-size: 1.8rem; cursor: pointer; z-index: 10; transition: background 0.2s, transform 0.2s; }
+.close-modal-btn:hover { background: rgba(0,0,0,0.6); transform: rotate(90deg); }
+.modal-image-container { flex: 1.2; background-color: #111; }
+#modal-img { width: 100%; height: 100%; object-fit: cover; }
+.modal-content-container { flex: 1; padding: 40px; overflow-y: auto; color: var(--premium-text-light); }
+#modal-title { font-size: 2.2rem; color: white; margin-bottom: 10px; }
+#modal-stars { color: var(--premium-accent); font-size: 1.2rem; margin-bottom: 20px; }
+#modal-body { font-size: 1rem; line-height: 1.8; margin-bottom: 30px; }
+.modal-author { border-top: 1px solid #333; padding-top: 20px; }
+#modal-author b { color: white; }
+.verified-badge { font-size: 0.9rem; color: #5cb85c; }
